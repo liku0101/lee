@@ -1,0 +1,113 @@
+/* 색상 모음: 여기만 바꾸면 전체 분위기가 바뀝니다 */
+:root {
+  --night: #0d1614;   /* 밤의 교실 */
+  --board: #1d332b;   /* 낡은 칠판 */
+  --chalk: #dfe6da;   /* 분필 */
+  --blood: #9e1b1b;   /* 피 */
+  --lamp: #e3b448;    /* 손전등 */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* 큰 글씨 */
+html { font-size: 21px; }
+body {
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 16px;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 30%, #1a2a25, var(--night) 70%) fixed;
+  color: var(--chalk);
+  font-family: "Gowun Batang", "Nanum Myeongjo", Batang, serif;
+  text-align: center;
+  line-height: 1.6;
+}
+h1 {
+  font-size: 2.2rem;
+  margin: 8px 0;
+  text-shadow: 3px 3px 0 var(--blood);
+  animation: flicker 5s infinite;   /* 형광등 깜빡임 */
+}
+@keyframes flicker { 0%, 92%, 96%, 100% { opacity: 1; } 94%, 98% { opacity: .35; } }
+
+.panel { padding: 12px 0; }
+ul { text-align: left; display: inline-block; }
+.green { color: #6fcf8a; }
+.gold { color: var(--lamp); }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+button {
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 12px 24px;
+  background: var(--blood);
+  color: #fff;
+  border: 2px solid var(--chalk);
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 4px solid var(--lamp); }
+
+/* 참가자 표시 */
+.player { padding: 4px 12px; border-bottom: 5px solid transparent; }
+.player.now { border-color: var(--lamp); }
+
+/* 윷놀이판: 칠판 모양 */
+#board {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  margin: 12px auto;
+  background: var(--board);
+  border: 10px solid #3b2a1e;
+}
+.spot, .token {
+  position: absolute;
+  transform: translate(-50%, -50%);   /* 좌표를 원의 가운데로 */
+  border-radius: 50%;
+}
+.spot { width: 6%; aspect-ratio: 1; border: 3px solid var(--chalk); }
+.spot.big { width: 10%; }
+.spot.exit {
+  width: 16%; border-color: var(--lamp); background: #4a3a10;
+  display: grid; place-items: center; font-size: .7rem;
+  box-shadow: 0 0 20px var(--lamp);
+}
+.token {
+  width: 8%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  font: bold .9rem sans-serif; color: #000;
+  border: 2px solid #fff;
+  transition: left .5s, top .5s;   /* 말이 부드럽게 이동 */
+}
+
+/* 타이밍 게이지 */
+#gauge {
+  position: relative;
+  height: 56px;
+  margin: 8px 0 16px;
+  background: #000;
+  border: 2px solid var(--chalk);
+}
+#good, #perfect, #needle { position: absolute; top: 0; bottom: 0; }
+#good { left: 37%; width: 26%; background: #2f7d4a; }
+#perfect { left: 46%; width: 8%; background: var(--lamp); }
+#needle { width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 8px #fff; }
+
+/* 알림창 */
+#overlay {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .94);
+}
+#overlayIcon { font-size: 7rem; line-height: 1.2; }
+#overlay.killer { background: #2b0000; animation: shake .4s 3; }
+#overlay.killer #overlayIcon { font-size: 12rem; animation: jump .25s ease-out; }
+@keyframes jump { from { transform: scale(.1); } to { transform: scale(1); } }
+@keyframes shake { 25% { transform: translateX(-14px); } 75% { transform: translateX(14px); } }
+
+/* 움직임을 줄이도록 설정한 사용자 배려 */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
